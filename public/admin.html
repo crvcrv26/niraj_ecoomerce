@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vedika Mini Mart - Admin Dashboard</title>
+    <link rel="stylesheet" href="admin-styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Login Section -->
+    <div class="login-section" id="loginSection">
+        <div class="login-container">
+            <div class="login-card">
+                <div class="login-header">
+                    <h1><i class="fas fa-shopping-basket"></i> Vedika Mini Mart</h1>
+                    <p>Admin Dashboard</p>
+                </div>
+                <form id="loginForm" class="login-form">
+                    <div class="form-group">
+                        <label for="username">Username</label>
+                        <input type="text" id="username" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="password">Password</label>
+                        <input type="password" id="password" required>
+                    </div>
+                    <button type="submit" class="btn-login">Login</button>
+                </form>
+                <div class="login-info">
+                    <p><strong>Default Credentials:</strong></p>
+                    <p>Username: admin</p>
+                    <p>Password: admin123</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Dashboard Section -->
+    <div class="dashboard-section" id="dashboardSection" style="display: none;">
+        <!-- Header -->
+        <header class="dashboard-header">
+            <div class="header-content">
+                <div class="header-left">
+                    <h1><i class="fas fa-shopping-basket"></i> Vedika Mini Mart</h1>
+                    <p>Admin Dashboard</p>
+                </div>
+                <div class="header-right">
+                    <button class="btn-change-password" onclick="showChangePasswordModal()">
+                        <i class="fas fa-key"></i> Change Password
+                    </button>
+                    <button class="btn-logout" onclick="logout()">
+                        <i class="fas fa-sign-out-alt"></i> Logout
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Navigation -->
+        <nav class="dashboard-nav">
+            <button class="nav-btn active" onclick="showSection('orders')">
+                <i class="fas fa-shopping-cart"></i> Orders
+            </button>
+            <button class="nav-btn" onclick="showSection('products')">
+                <i class="fas fa-box"></i> Products
+            </button>
+            <button class="nav-btn" onclick="showSection('addProduct')">
+                <i class="fas fa-plus"></i> Add Product
+            </button>
+            <button class="nav-btn" onclick="showSection('categories')">
+                <i class="fas fa-tags"></i> Categories
+            </button>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="dashboard-content">
+            <!-- Orders Section -->
+            <section class="content-section" id="ordersSection">
+                <div class="section-header">
+                    <h2><i class="fas fa-shopping-cart"></i> Customer Orders</h2>
+                    <div class="section-actions">
+                        <select id="orderStatusFilter" onchange="filterOrders()">
+                            <option value="all">All Orders</option>
+                            <option value="pending">Pending</option>
+                            <option value="confirmed">Confirmed</option>
+                            <option value="delivered">Delivered</option>
+                            <option value="cancelled">Cancelled</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="orders-container" id="ordersContainer">
+                    <!-- Orders will be loaded here -->
+                </div>
+            </section>
+
+            <!-- Products Section -->
+            <section class="content-section" id="productsSection" style="display: none;">
+                <div class="section-header">
+                    <h2><i class="fas fa-box"></i> Product Management</h2>
+                    <div class="section-actions">
+                        <select id="productCategoryFilter" onchange="filterProducts()">
+                            <option value="all">All Categories</option>
+                            <option value="vegetables">Vegetables</option>
+                            <option value="fruits">Fruits</option>
+                            <option value="dairy">Dairy</option>
+                            <option value="pulses">Pulses</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="products-container" id="productsContainer">
+                    <!-- Products will be loaded here -->
+                </div>
+            </section>
+
+            <!-- Categories Section -->
+            <section class="content-section" id="categoriesSection" style="display: none;">
+                <div class="section-header">
+                    <h2><i class="fas fa-tags"></i> Category Management</h2>
+                    <div class="section-actions">
+                        <button class="btn-primary" onclick="showAddCategoryModal()">
+                            <i class="fas fa-plus"></i> Add Category
+                        </button>
+                    </div>
+                </div>
+                <div class="categories-container" id="categoriesContainer">
+                    <!-- Categories will be loaded here -->
+                </div>
+            </section>
+
+            <!-- Add Product Section -->
+            <section class="content-section" id="addProductSection" style="display: none;">
+                <div class="section-header">
+                    <h2><i class="fas fa-plus"></i> Add New Product</h2>
+                </div>
+                <form id="addProductForm" class="add-product-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="productName">Product Name *</label>
+                            <input type="text" id="productName" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="productCategory">Category *</label>
+                            <select id="productCategory" required>
+                                <option value="">Select Category</option>
+                                <option value="vegetables">Vegetables</option>
+                                <option value="fruits">Fruits</option>
+                                <option value="dairy">Dairy</option>
+                                <option value="pulses">Pulses</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="productPrice">Price (₹) *</label>
+                            <input type="number" id="productPrice" step="0.01" min="0" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="productUnit">Unit *</label>
+                            <select id="productUnit" required>
+                                <option value="">Select Unit</option>
+                                <option value="kg">Kilogram (kg)</option>
+                                <option value="gram">Gram (g)</option>
+                                <option value="piece">Piece</option>
+                                <option value="pack">Pack</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="productDescription">Description *</label>
+                        <textarea id="productDescription" rows="3" required></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="productImage">Product Image *</label>
+                        <input type="file" id="productImage" accept="image/*" required>
+                        <div class="image-preview" id="imagePreview"></div>
+                    </div>
+                    <div class="form-group">
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="productInStock" checked>
+                            <span class="checkmark"></span>
+                            In Stock
+                        </label>
+                    </div>
+                    <button type="submit" class="btn-add-product">Add Product</button>
+                </form>
+            </section>
+        </main>
+    </div>
+
+    <!-- Add Category Modal -->
+    <div class="modal" id="addCategoryModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fas fa-plus"></i> Add New Category</h3>
+                <button class="close-modal" onclick="closeAddCategoryModal()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <form id="addCategoryForm" class="modal-form">
+                <div class="form-group">
+                    <label for="categoryName">Category Name *</label>
+                    <input type="text" id="categoryName" required>
+                </div>
+                <div class="form-group">
+                    <label for="categoryIcon">Icon Class (FontAwesome)</label>
+                    <input type="text" id="categoryIcon" placeholder="fas fa-tag" value="fas fa-tag">
+                    <small>Example: fas fa-carrot, fas fa-apple-alt, fas fa-cheese</small>
+                </div>
+                <div class="form-group">
+                    <label for="categoryColor">Color</label>
+                    <input type="color" id="categoryColor" value="#667eea">
+                </div>
+                <div class="modal-buttons">
+                    <button type="button" class="btn-secondary" onclick="closeAddCategoryModal()">Cancel</button>
+                    <button type="submit" class="btn-primary">Add Category</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Edit Category Modal -->
+    <div class="modal" id="editCategoryModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fas fa-edit"></i> Edit Category</h3>
+                <button class="close-modal" onclick="closeEditCategoryModal()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <form id="editCategoryForm" class="modal-form">
+                <input type="hidden" id="editCategoryId">
+                <div class="form-group">
+                    <label for="editCategoryName">Category Name *</label>
+                    <input type="text" id="editCategoryName" required>
+                </div>
+                <div class="form-group">
+                    <label for="editCategoryIcon">Icon Class (FontAwesome)</label>
+                    <input type="text" id="editCategoryIcon" placeholder="fas fa-tag">
+                    <small>Example: fas fa-carrot, fas fa-apple-alt, fas fa-cheese</small>
+                </div>
+                <div class="form-group">
+                    <label for="editCategoryColor">Color</label>
+                    <input type="color" id="editCategoryColor" value="#667eea">
+                </div>
+                <div class="modal-buttons">
+                    <button type="button" class="btn-secondary" onclick="closeEditCategoryModal()">Cancel</button>
+                    <button type="submit" class="btn-primary">Update Category</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Change Password Modal -->
+    <div class="modal" id="changePasswordModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fas fa-key"></i> Change Password</h3>
+                <button class="close-modal" onclick="closeChangePasswordModal()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <form id="changePasswordForm" class="change-password-form">
+                <div class="form-group">
+                    <label for="currentPassword">Current Password *</label>
+                    <input type="password" id="currentPassword" required>
+                </div>
+                <div class="form-group">
+                    <label for="newPassword">New Password *</label>
+                    <input type="password" id="newPassword" required>
+                </div>
+                <div class="form-group">
+                    <label for="confirmPassword">Confirm New Password *</label>
+                    <input type="password" id="confirmPassword" required>
+                </div>
+                <button type="submit" class="btn-change-password-submit">Change Password</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Edit Product Modal -->
+    <div class="modal" id="editProductModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fas fa-edit"></i> Edit Product</h3>
+                <button class="close-modal" onclick="closeEditProductModal()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <form id="editProductForm" class="edit-product-form">
+                <input type="hidden" id="editProductId">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="editProductName">Product Name *</label>
+                        <input type="text" id="editProductName" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="editProductCategory">Category *</label>
+                        <select id="editProductCategory" required>
+                            <option value="vegetables">Vegetables</option>
+                            <option value="fruits">Fruits</option>
+                            <option value="dairy">Dairy</option>
+                            <option value="pulses">Pulses</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="editProductPrice">Price (₹) *</label>
+                        <input type="number" id="editProductPrice" step="0.01" min="0" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="editProductUnit">Unit *</label>
+                        <select id="editProductUnit" required>
+                            <option value="kg">Kilogram (kg)</option>
+                            <option value="gram">Gram (g)</option>
+                            <option value="piece">Piece</option>
+                            <option value="pack">Pack</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="editProductDescription">Description *</label>
+                    <textarea id="editProductDescription" rows="3" required></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="editProductImage">Product Image</label>
+                    <input type="file" id="editProductImage" accept="image/*">
+                    <div class="image-preview" id="editImagePreview"></div>
+                </div>
+                <div class="form-group">
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="editProductInStock">
+                        <span class="checkmark"></span>
+                        In Stock
+                    </label>
+                </div>
+                <button type="submit" class="btn-edit-product">Update Product</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Loading Spinner -->
+    <div class="loading" id="loading">
+        <div class="spinner"></div>
+        <p>Loading...</p>
+    </div>
+
+    <script src="admin-script.js"></script>
+</body>
+</html>
