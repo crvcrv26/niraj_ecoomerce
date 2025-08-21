@@ -23,7 +23,7 @@ app.use(session({
 }));
 
 // MongoDB Connection
-const MONGODB_URI = process.env.MONGODB_URI || 'mongodb://localhost:27017/vedika';
+const MONGODB_URI = process.env.MONGODB_URI || 'mongodb+srv://aadouble96:lj78E7U6z9t2gIxl@niraj.enzjbyz.mongodb.net/';
 mongoose.connect(MONGODB_URI, {
     useNewUrlParser: true,
     useUnifiedTopology: true
